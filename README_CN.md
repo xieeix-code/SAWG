@@ -24,23 +24,23 @@ SAWG/
 ├── setup.m、demo.m
 ├── algorithms/
 │   ├── SAWG.m、initialization.m              # 核心主函数与独立初始化函数
-│   └── baselines/                            # （Commit 2）9 个对比算法来源、注册与契约校验
+│   └── baselines/                            # 9 个对比算法来源、注册与契约校验
 │       ├── README.md
 │       ├── register_baselines.m
 │       ├── validate_baselines.m
 │       └── external/                         # （仅本地）第三方对比算法 .m 实现
-├── benchmarks/                               # （Commit 2）CEC2017/2020 接口、校验清单与工程题定义
+├── benchmarks/                               # CEC2017/2020 接口、校验清单与工程题定义
 │   ├── CEC_SETUP.md
 │   ├── cec_input_manifest.csv                # 493 个官方 CEC2017/2020 input_data TXT 的 SHA-256 清单
-│   ├── cec_reference_values.csv              # 固定输入数值回归参考值
+│   ├── cec_reference_values.csv              # 156 条固定输入数值回归参考值
 │   ├── cec_build_helper.m、cec_validate_helper.m
 │   ├── CEC2017/                              # CEC17_D{10,30,50,100}.m、build_mex.m、validate_cec2017.m
 │   ├── CEC2020/                              # CEC20_D{10,30,50,100}.m、build_mex.m、validate_cec2020.m
 │   └── engineering/                          # engineering_problems.m（12 题定义，论文采用 8 题）、evaluate_engineering_constraints.m
-├── experiments/statistics/                   # （Commit 3）纯 CSV Friedman 排名与 Wilcoxon 汇总脚本
-├── analysis/                                 # （Commit 3）雷达图、棒棒糖图与 LaTeX 表格导出工具
-├── results/summary/                          # （Commit 3）论文发布的 CEC2017/2020、8 工程题与 Wilcoxon CSV
-├── tests/                                    # （Commit 4）独立 MATLAB 验证测试套件
+├── experiments/statistics/                   # 纯 CSV Friedman 排名与 Wilcoxon 汇总脚本
+├── analysis/                                 # 雷达图、棒棒糖图与 LaTeX 表格导出工具
+├── results/summary/                          # 论文发布的 CEC2017/2020、8 工程题与 Wilcoxon CSV
+├── tests/                                    # 独立 MATLAB 验证测试套件
 └── outputs/                                  # （仅本地）运行日志、导出图表与临时编译文件
 ```
 
@@ -67,7 +67,7 @@ setup
 demo
 ```
 
-完成后续统计与测试模块提交（Commit 3–4）后，无需外部对比算法或 CEC 数据即可直接复现纯 CSV 统计与验收测试：
+无需外部对比算法或 CEC 数据，即可直接复现纯 CSV 统计分析、绘图及验收测试：
 
 ```matlab
 % 纯 CSV Friedman 排名检验与 Wilcoxon 汇总复现
@@ -98,9 +98,17 @@ run(fullfile('tests', 'verify_cec_and_baselines.m'))
 | `pbest` | 最优解向量（`1 × dim`） |
 | `cg` | 逐代最优收敛曲线（`1 × T`） |
 
-## 范围与验证状态
+## 实测验证矩阵
 
-本公开仓库聚焦核心 SAWG 算法、CEC2017/2020 与工程基准问题定义/接口校验，以及严格对齐 *Entropy* 已发表表格（CEC2017 10/30/50/100D、CEC2020 10/30/50/100D 与 8 道工程优化问题 `[1, 2, 4, 6, 7, 8, 11, 12]`）的纯 CSV 统计与绘图复现工具。详细实测验证矩阵将在 Commit 4 完成 MATLAB R2025b 全套测试后更新。
+在 Windows（`PCWIN64`）、MATLAB R2025b Update 5（`25.2.0.3177638`）及 Statistics and Machine Learning Toolbox 环境下全部通过：
+
+| 验证套件 | 覆盖范围 | 实测结果 |
+|---|---|---|
+| `tests/verify_sawg.m` | 路径防遮蔽、标量/向量 `initialization` 与 RNG 状态、`SAWG` 边界/单调性/确定性、`demo()` | 通过（12/12；`demo()` `fbest = 1`，耗时 `0.036 s`） |
+| `tests/verify_statistics.m` | 72/72 汇总 CSV SHA-256 清单、10 组纯 CSV Friedman 检验、Tables 1–2 Wilcoxon 计数核对、LaTeX 导出、无头雷达图/棒棒糖图导出 | 通过（15/15；CEC2017 均秩 `1.52 → 1.14`，CEC2020 `1.90 → 1.40`，工程 Mean `1.94` / Std `2.06`，全部 10 组均居第 1） |
+| `tests/verify_engineering.m` | 12 道工程题定义与约束评估器等价性、维度负向守卫、论文 8 题 `SAWG` 冒烟优化 | 通过（11/11） |
+| `tests/verify_cec_and_baselines.m`（零依赖） | 8 个 CEC 维度封装、非法 ID 守卫、清单与参考表行数、缺失本地数据降级、9 基线注册表 | 通过（9/9） |
+| `tests/verify_cec_and_baselines.m`（本地 CEC 数据） | 328 份 CEC2017 + 165 份 CEC2020 `input_data` SHA-256、切目录重载、156 条固定输入 MEX 数值回归 | 通过（493/493 哈希匹配，CEC2017 116/116 `maxRelErr = 4.215e-15`，CEC2020 40/40 `maxRelErr = 2.682e-15`） |
 
 ## 引用方式
 

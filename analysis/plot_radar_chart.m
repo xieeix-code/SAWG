@@ -57,10 +57,11 @@ function fig = plot_radar_chart(rankMat, algNames, axisLabels, varargin)
     nCols = ceil(nAlgs / 2);
     fig = figure('Color', 'w', 'Visible', visMode, ...
         'Units', 'pixels', 'Position', [80, 200, 1540, 620]);
-    tiledlayout(fig, 2, nCols, 'Padding', 'compact', 'TileSpacing', 'compact');
+    tl = tiledlayout(fig, 2, nCols, 'Padding', 'compact', 'TileSpacing', 'compact');
 
     for a = 1:nAlgs
-        ax = nexttile;
+        ax = polaraxes(tl);
+        ax.Layout.Tile = a;
         r = [rankMat(:, a); rankMat(1, a)];
         c = colorMap(a, :);
         polarplot(ax, theta, r, 'Color', c, 'LineWidth', 1.4);

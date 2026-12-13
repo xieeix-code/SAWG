@@ -24,23 +24,23 @@ SAWG/
 ├── setup.m, demo.m
 ├── algorithms/
 │   ├── SAWG.m, initialization.m              # Core optimizer & clean-room initialization
-│   └── baselines/                            # (Commit 2) 9-baseline provenance, registration & contract checks
+│   └── baselines/                            # 9-baseline provenance, registration & contract checks
 │       ├── README.md
 │       ├── register_baselines.m
 │       ├── validate_baselines.m
 │       └── external/                         # (local only) third-party baseline .m files
-├── benchmarks/                               # (Commit 2) CEC2017/2020 wrappers, manifests, engineering definitions
+├── benchmarks/                               # CEC2017/2020 wrappers, manifests & engineering definitions
 │   ├── CEC_SETUP.md
 │   ├── cec_input_manifest.csv                # SHA-256 manifest for 493 official CEC2017/2020 input_data TXTs
-│   ├── cec_reference_values.csv              # Fixed-input numerical regression references
+│   ├── cec_reference_values.csv              # 156 fixed-input numerical regression references
 │   ├── cec_build_helper.m, cec_validate_helper.m
 │   ├── CEC2017/                              # CEC17_D{10,30,50,100}.m, build_mex.m, validate_cec2017.m
 │   ├── CEC2020/                              # CEC20_D{10,30,50,100}.m, build_mex.m, validate_cec2020.m
 │   └── engineering/                          # engineering_problems.m (12 definitions, 8 published), evaluate_engineering_constraints.m
-├── experiments/statistics/                   # (Commit 3) Pure-CSV Friedman ranking & Wilcoxon summary scripts
-├── analysis/                                 # (Commit 3) Radar chart, lollipop chart & LaTeX table exporters
-├── results/summary/                          # (Commit 3) Published CEC2017/2020, 8-problem engineering & Wilcoxon CSVs
-├── tests/                                    # (Commit 4) Standalone MATLAB verification suite
+├── experiments/statistics/                   # Pure-CSV Friedman ranking & Wilcoxon summary scripts
+├── analysis/                                 # Radar chart, lollipop chart & LaTeX table exporters
+├── results/summary/                          # Published CEC2017/2020, 8-problem engineering & Wilcoxon CSVs
+├── tests/                                    # Standalone MATLAB verification suite
 └── outputs/                                  # (local only) runtime logs, exported figures/tables & build temps
 ```
 
@@ -67,7 +67,7 @@ setup
 demo
 ```
 
-Once statistical and verification modules are present (Commits 3–4), pure-CSV statistical analyses, plots, and tests run directly without external baselines or CEC data:
+Pure-CSV statistical analyses, plots, and verification suites run directly without external baselines or CEC data:
 
 ```matlab
 % Pure-CSV Friedman ranking and Wilcoxon summary reproduction
@@ -98,9 +98,17 @@ run(fullfile('tests', 'verify_cec_and_baselines.m'))
 | `pbest` | Best decision vector found (`1 × dim`) |
 | `cg` | Best-so-far convergence curve across iterations (`1 × T`) |
 
-## Scope and Verification Matrix
+## Verification Matrix
 
-This public release distributes the core SAWG optimizer, benchmark/constraint definitions, external validator tools, and pure-CSV statistical and plotting reproduction scripts aligned with the published *Entropy* tables (CEC2017 10/30/50/100D, CEC2020 10/30/50/100D, and the 8 published engineering problems `[1, 2, 4, 6, 7, 8, 11, 12]`). Verification results will be updated upon completion of the Commit 4 MATLAB R2025b test suite.
+Verified on Windows (`PCWIN64`), MATLAB R2025b Update 5 (`25.2.0.3177638`) with Statistics and Machine Learning Toolbox:
+
+| Verification Suite | Scope | Result |
+|---|---|---|
+| `tests/verify_sawg.m` | Path resolution, scalar/vector `initialization` & RNG state, `SAWG` bounds/monotonicity/determinism, `demo()` | PASS (12/12; `demo()` `fbest = 1`, `0.036 s`) |
+| `tests/verify_statistics.m` | 72/72 summary CSV SHA-256 manifests, 10 pure-CSV Friedman tests, Tables 1–2 Wilcoxon counts, LaTeX export, headless radar/lollipop PNG export | PASS (15/15; CEC2017 SAWG ranks `1.52 -> 1.14`, CEC2020 `1.90 -> 1.40`, Engineering Mean `1.94` / Std `2.06`, `#1` across all 10 settings) |
+| `tests/verify_engineering.m` | 12 engineering definitions & constraint evaluator parity, negative length guard, 8 published-problem SAWG smoke runs | PASS (11/11) |
+| `tests/verify_cec_and_baselines.m` (zero-dep) | 8 CEC wrappers, invalid ID guards, manifest/reference row counts, graceful missing-local-data handling, 9-baseline registry | PASS (9/9) |
+| `tests/verify_cec_and_baselines.m` (local CEC data) | 328 CEC2017 + 165 CEC2020 `input_data` SHA-256, directory-switch reload, 156 fixed-input MEX numerical references | PASS (493/493 hashes, 116/116 CEC2017 `maxRelErr = 4.215e-15`, 40/40 CEC2020 `maxRelErr = 2.682e-15`) |
 
 ## Citation
 
