@@ -6,8 +6,8 @@ authors:
   - family-names: Xie
     given-names: Yuhang
     orcid: "https://orcid.org/0009-0002-7792-1142"
-repository-code: "https://github.com/xieeix-code/The-Intelligent-Optimization-Algorithm-SAWG"
-url: "https://github.com/xieeix-code/The-Intelligent-Optimization-Algorithm-SAWG"
+repository-code: "https://github.com/xieeix-code/SAWG"
+url: "https://github.com/xieeix-code/SAWG"
 license: MIT
 preferred-citation:
   type: article
