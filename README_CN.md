@@ -6,6 +6,10 @@
 
 > Yuhang Xie, Wei Li, Cheng Zhong, Shang Gao, Kai Xu, Juanjuan Tu, and Bin Qin, "Self-Adaptive AdamW-Guided Optimization: A Learning-Driven Metaheuristic for Solving Complex Real-World Engineering Problems," *Entropy*, vol. 28, no. 6, art. 660, 2026. DOI: [10.3390/e28060660](https://doi.org/10.3390/e28060660)
 
+## 研究海报（Poster）
+
+<img src="SAWG.png" style="zoom:100%;" alt="SAWG.png" />
+
 ## 算法简介
 
 SAWG 将深度学习优化器 AdamW 的动力学特性嵌入无梯度群体智能搜索框架，面向连续及带约束黑盒优化问题，核心机制包括三部分：
@@ -20,7 +24,7 @@ SAWG 将深度学习优化器 AdamW 的动力学特性嵌入无梯度群体智�
 
 ```text
 SAWG/
-├── README.md、README_CN.md、CITATION.cff、LICENSE、THIRD_PARTY_NOTICES.md、.gitignore
+├── README.md、README_CN.md、SAWG.png、CITATION.cff、LICENSE、THIRD_PARTY_NOTICES.md、.gitignore
 ├── setup.m、demo.m
 ├── algorithms/
 │   ├── SAWG.m、initialization.m              # 核心主函数与独立初始化函数
