@@ -1,0 +1,9 @@
+problem_id,short_code,problem_name,published_file,dim,sha256
+1,TC,"Tension/compression spring design",eng_01_tension_spring.csv,3,d5711dec93ffd205f8661b04adf5d918077db973b29b6b3a1b121e694d285fca
+2,PV,"Pressure vessel design",eng_02_pressure_vessel.csv,4,a284d6e89db1a219c3d7154491b73671a16e95616b159c8b9907dc8bed063961
+4,WB,"Welded beam design",eng_04_welded_beam.csv,4,eb2760d2faa4c96be2f599a467957b63b1884b823a2b839933dda6061a496658
+6,GT,"Gear train design",eng_06_gear_train.csv,4,b3cb8d8e9ff61e02af69b80bb68263319e2b8bef041f46ac9e23fd2cd9196d9e
+7,REB,"Rolling element bearing design",eng_07_rolling_element_bearing.csv,10,7524f4ab906f431e52e674b6bf784a06cf3eb9c2b7fab491c3e7933757bf1c10
+8,CB,"Cantilever beam design",eng_08_cantilever_beam.csv,5,b82024ae8c1ba1dd22d48a1a451af2bc6097999752099519746dd5601b0da370
+11,PGT,"Planetary gear train design",eng_11_planetary_gear_train.csv,9,e8362bfb278a899e7f3f78c735bd2777d4f9e51c2812a009d98a85d0ce63bcd9
+12,RG,"Robot gripper design",eng_12_robot_gripper.csv,7,2f9d16dbaa206e0fce4f81fd261a068ef09a9fc2021c684c0e69059be451bbbe
