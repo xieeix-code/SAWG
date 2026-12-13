@@ -18,6 +18,24 @@ SAWG embeds gradient-learning dynamics from the AdamW optimizer into a derivativ
 - **AdamW-style adaptive moment update with cosine annealing**: maintains per-individual first- and second-order moments $(m, v)$ with decoupled weight decay and dynamic cosine-annealed learning-rate/weight-decay schedules, embedded in a recursive line-state interaction step.
 - **Sigmoid-scheduled Lévy compensation and stagnation-aware OBL restart**: applies Mantegna Lévy jumps around the elite solution and triggers opposition-based learning (OBL) restarts with moment resets on the worst-ranked individuals whenever relative improvement stalls.
 
+## Main Experimental Results
+
+### Main Figures
+
+- **Graphical abstract** summarizing qualitative search dynamics, convergence and stability analysis, and Friedman rankings on CEC2017 (100-D, mean rank `1.14`, $p = 1.7061 \times 10^{-33}$) and 8 real-world engineering problems (mean rank `1.94`, $p = 1.4785 \times 10^{-5}$):
+
+<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
+
+- **CEC2020 (100-D) convergence curves** comparing SAWG against 9 baseline algorithms across $F_1$–$F_3$ and $F_5$–$F_{10}$:
+
+<img src="figure/cec2020(D100)cc.png" style="zoom:100%;" alt="cec2020(D100)cc.png" />
+
+### Main Table
+
+- **Table 2 — Wilcoxon rank-sum test (Holm-corrected) summary on CEC2020** across 10-D, 30-D, 50-D, and 100-D:
+
+<img src="figure/Table_02_p19.png" style="zoom:100%;" alt="Table_02_p19.png" />
+
 ## Repository Layout
 
 Folders marked `(local only)` are ignored by `.gitignore` and are neither redistributed nor committed.
@@ -25,6 +43,7 @@ Folders marked `(local only)` are ignored by `.gitignore` and are neither redist
 ```text
 SAWG/
 ├── README.md, README_CN.md, SAWG.png, CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md, .gitignore
+├── figure/                                   # Published paper figures & tables
 ├── setup.m, demo.m
 ├── algorithms/
 │   ├── SAWG.m, initialization.m              # Core optimizer & clean-room initialization

@@ -18,6 +18,24 @@ SAWG 将深度学习优化器 AdamW 的动力学特性嵌入无梯度群体智�
 - **动态余弦退火 AdamW 更新**：为每个个体维护一阶与二阶矩估计 $(m, v)$，结合解耦权重衰减与动态余弦退火学习率/权重衰减调度，嵌入递归线状态交互更新。
 - **Sigmoid 调度 Lévy 补偿与停滞感知 OBL 重启**：以 Sigmoid 概率在精英解邻域触发 Mantegna Lévy 跳跃补偿；当相对改进停滞达到阈值时，对最差比例个体执行反向学习（OBL）重启并重置动量状态。
 
+## 主要实验结果
+
+### 主图展示
+
+- **论文图形摘要（Graphical Abstract）**：汇总 SAWG 的定性搜索行为分析、收敛与稳定性分析，以及在 CEC2017（100 维，均秩 `1.14`，$p = 1.7061 \times 10^{-33}$）与 8 道工程设计题（均秩 `1.94`，$p = 1.4785 \times 10^{-5}$）上的 Friedman 排名结果：
+
+<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
+
+- **CEC2020（100 维）收敛曲线对比**（覆盖 $F_1$–$F_3$ 与 $F_5$–$F_{10}$ 共 9 个测试函数）：
+
+<img src="figure/cec2020(D100)cc.png" style="zoom:100%;" alt="cec2020(D100)cc.png" />
+
+### 主表展示
+
+- **Table 2 — CEC2020（10D / 30D / 50D / 100D）Wilcoxon 秩和检验汇总表（经 Holm 校正）**：
+
+<img src="figure/Table_02_p19.png" style="zoom:100%;" alt="Table_02_p19.png" />
+
 ## 仓库结构
 
 标为`（仅本地）`的目录与文件已纳入 `.gitignore`，本仓库不直接再分发，也不会提交入库。
@@ -25,6 +43,7 @@ SAWG 将深度学习优化器 AdamW 的动力学特性嵌入无梯度群体智�
 ```text
 SAWG/
 ├── README.md、README_CN.md、SAWG.png、CITATION.cff、LICENSE、THIRD_PARTY_NOTICES.md、.gitignore
+├── figure/                                   # 正式论文图表截图
 ├── setup.m、demo.m
 ├── algorithms/
 │   ├── SAWG.m、initialization.m              # 核心主函数与独立初始化函数
