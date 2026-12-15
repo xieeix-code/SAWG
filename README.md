@@ -22,78 +22,110 @@ SAWG embeds gradient-learning dynamics from the AdamW optimizer into a derivativ
 
 ### Main Figures
 
-<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
-
-**Graphical abstract**: summarizes SAWG qualitative search dynamics, CEC2020 (100-D) convergence and stability analysis, and Friedman rankings on CEC2017 (100-D, mean rank `1.14`, $p = 1.7061 \times 10^{-33}$) and 8 real-world engineering problems (mean rank `1.94`, $p = 1.4785 \times 10^{-5}$).
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2017 (100-D) overall Friedman ranking</b>: SAWG achieves the best average rank (<code>1.14</code>, Friedman &chi;&sup2; = 177.4740, <i>p</i> = 1.7061 &times; 10<sup>&minus;33</sup>).
+      <br /><br />
+      <img src="figure/cec2017(100D)Lollipop%20Chart.png" width="100%" style="zoom:100%;" alt="cec2017(100D)Lollipop Chart.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2017 (100-D) per-function Friedman rank radar plots</b>: smaller enclosed area indicates consistently lower (better) rank across test functions.
+      <br /><br />
+      <img src="figure/cec2017(100D)radar.png" width="100%" style="zoom:100%;" alt="cec2017(100D)radar.png" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-<img src="figure/cec2020(D100)cc.png" style="zoom:100%;" alt="cec2020(D100)cc.png" />
-
-**CEC2020 (100-D) convergence curves**: compares SAWG against 9 baseline algorithms across $F_1$–$F_3$ and $F_5$–$F_{10}$.
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2020 (100-D) convergence curves</b>: compares SAWG against 9 baseline algorithms across F1–F3 and F5–F10.
+      <br /><br />
+      <img src="figure/cec2020(D100)cc.png" width="100%" style="zoom:100%;" alt="cec2020(D100)cc.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2020 (100-D) stability boxplots</b>: fitness distributions across 30 independent runs on F1–F3 and F5–F10.
+      <br /><br />
+      <img src="figure/cec2020(D100)stb.png" width="100%" style="zoom:100%;" alt="cec2020(D100)stb.png" />
+    </td>
+  </tr>
+</table>
 
 ---
+
+**Qualitative analysis on CEC2020 functions (F1–F4)**: each strip shows the 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F1 (Unimodal)</b>
+      <br /><br />
+      <img src="figure/dingxing1.png" width="100%" style="zoom:100%;" alt="dingxing1.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F2 (Multimodal)</b>
+      <br /><br />
+      <img src="figure/dingxing2.png" width="100%" style="zoom:100%;" alt="dingxing2.png" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F3 (Multimodal)</b>
+      <br /><br />
+      <img src="figure/dingxing3.png" width="100%" style="zoom:100%;" alt="dingxing3.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F4 (Multimodal)</b>
+      <br /><br />
+      <img src="figure/dingxing4.png" width="100%" style="zoom:100%;" alt="dingxing4.png" />
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary><b>Qualitative Analysis Across All 10 CEC2020 Functions (F1–F10) — click to expand</b></summary>
+<summary><b>More Qualitative Analysis (F5–F10) — click to expand</b></summary>
 
-<img src="figure/dingxing1.png" style="zoom:100%;" alt="dingxing1.png" />
-
-**Qualitative analysis on $F_1$ (Unimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing2.png" style="zoom:100%;" alt="dingxing2.png" />
-
-**Qualitative analysis on $F_2$ (Multimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing3.png" style="zoom:100%;" alt="dingxing3.png" />
-
-**Qualitative analysis on $F_3$ (Multimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing4.png" style="zoom:100%;" alt="dingxing4.png" />
-
-**Qualitative analysis on $F_4$ (Multimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing5.png" style="zoom:100%;" alt="dingxing5.png" />
-
-**Qualitative analysis on $F_5$ (Hybrid)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing6.png" style="zoom:100%;" alt="dingxing6.png" />
-
-**Qualitative analysis on $F_6$ (Hybrid)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing7.png" style="zoom:100%;" alt="dingxing7.png" />
-
-**Qualitative analysis on $F_7$ (Hybrid)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing8.png" style="zoom:100%;" alt="dingxing8.png" />
-
-**Qualitative analysis on $F_8$ (Composite)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing9.png" style="zoom:100%;" alt="dingxing9.png" />
-
-**Qualitative analysis on $F_9$ (Composite)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
-
----
-
-<img src="figure/dingxing10.png" style="zoom:100%;" alt="dingxing10.png" />
-
-**Qualitative analysis on $F_{10}$ (Composite)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F5 (Hybrid)</b>
+      <br /><br />
+      <img src="figure/dingxing5.png" width="100%" style="zoom:100%;" alt="dingxing5.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F6 (Hybrid)</b>
+      <br /><br />
+      <img src="figure/dingxing6.png" width="100%" style="zoom:100%;" alt="dingxing6.png" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F7 (Hybrid)</b>
+      <br /><br />
+      <img src="figure/dingxing7.png" width="100%" style="zoom:100%;" alt="dingxing7.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F8 (Composite)</b>
+      <br /><br />
+      <img src="figure/dingxing8.png" width="100%" style="zoom:100%;" alt="dingxing8.png" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F9 (Composite)</b>
+      <br /><br />
+      <img src="figure/dingxing9.png" width="100%" style="zoom:100%;" alt="dingxing9.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F10 (Composite)</b>
+      <br /><br />
+      <img src="figure/dingxing10.png" width="100%" style="zoom:100%;" alt="dingxing10.png" />
+    </td>
+  </tr>
+</table>
 
 </details>
 
@@ -101,9 +133,9 @@ SAWG embeds gradient-learning dynamics from the AdamW optimizer into a derivativ
 
 ### Main Table
 
-<img src="figure/Table_02_p19.png" style="zoom:100%;" alt="Table_02_p19.png" />
-
 **Table 2 — Wilcoxon rank-sum test (Holm-corrected) summary on CEC2020**: pairwise win/tie/loss (`+ / ≈ / -`) results across 10-D, 30-D, 50-D, and 100-D.
+
+<img src="figure/Table_02_p19.png" style="zoom:100%;" alt="Table_02_p19.png" />
 
 ## Repository Layout
 

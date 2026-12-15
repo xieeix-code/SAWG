@@ -22,78 +22,110 @@ SAWG 将深度学习优化器 AdamW 的动力学特性嵌入无梯度群体智�
 
 ### 主图展示
 
-<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
-
-**论文图形摘要（Graphical Abstract）**：汇总 SAWG 的定性搜索行为分析、收敛与稳定性分析，以及在 CEC2017（100 维，均秩 `1.14`，$p = 1.7061 \times 10^{-33}$）与 8 道工程设计题（均秩 `1.94`，$p = 1.4785 \times 10^{-5}$）上的 Friedman 排名结果。
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2017（100 维）Friedman 综合排名棒棒糖图</b>：SAWG 均秩 <code>1.14</code> 居首（Friedman &chi;&sup2; = 177.4740，<i>p</i> = 1.7061 &times; 10<sup>&minus;33</sup>）。
+      <br /><br />
+      <img src="figure/cec2017(100D)Lollipop%20Chart.png" width="100%" style="zoom:100%;" alt="cec2017(100D)Lollipop Chart.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2017（100 维）逐函数 Friedman 排名雷达图</b>：多边形包围面积越小表示在各测试函数上的排名越稳定靠前。
+      <br /><br />
+      <img src="figure/cec2017(100D)radar.png" width="100%" style="zoom:100%;" alt="cec2017(100D)radar.png" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-<img src="figure/cec2020(D100)cc.png" style="zoom:100%;" alt="cec2020(D100)cc.png" />
-
-**CEC2020（100 维）收敛曲线对比**：展示 SAWG 与 9 种基线算法在 $F_1$–$F_3$ 与 $F_5$–$F_{10}$ 共 9 个测试函数上的收敛过程。
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2020（100 维）收敛曲线对比</b>：展示 SAWG 与 9 种基线算法在 F1–F3 与 F5–F10 共 9 个测试函数上的收敛过程。
+      <br /><br />
+      <img src="figure/cec2020(D100)cc.png" width="100%" style="zoom:100%;" alt="cec2020(D100)cc.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>CEC2020（100 维）稳定性箱线图</b>：展示 F1–F3 与 F5–F10 上 30 次独立运行的适应度分布。
+      <br /><br />
+      <img src="figure/cec2020(D100)stb.png" width="100%" style="zoom:100%;" alt="cec2020(D100)stb.png" />
+    </td>
+  </tr>
+</table>
 
 ---
+
+**CEC2020 函数定性分析（$F_1$–$F_4$）**：每张横图依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F1（单峰函数）</b>
+      <br /><br />
+      <img src="figure/dingxing1.png" width="100%" style="zoom:100%;" alt="dingxing1.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F2（多峰函数）</b>
+      <br /><br />
+      <img src="figure/dingxing2.png" width="100%" style="zoom:100%;" alt="dingxing2.png" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F3（多峰函数）</b>
+      <br /><br />
+      <img src="figure/dingxing3.png" width="100%" style="zoom:100%;" alt="dingxing3.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F4（多峰函数）</b>
+      <br /><br />
+      <img src="figure/dingxing4.png" width="100%" style="zoom:100%;" alt="dingxing4.png" />
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary><b>展开查看全部 10 个 CEC2020 函数定性分析图（F1–F10）</b></summary>
+<summary><b>展开查看其余定性分析图（F5–F10）</b></summary>
 
-<img src="figure/dingxing1.png" style="zoom:100%;" alt="dingxing1.png" />
-
-**$F_1$（单峰函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing2.png" style="zoom:100%;" alt="dingxing2.png" />
-
-**$F_2$（多峰函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing3.png" style="zoom:100%;" alt="dingxing3.png" />
-
-**$F_3$（多峰函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing4.png" style="zoom:100%;" alt="dingxing4.png" />
-
-**$F_4$（多峰函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing5.png" style="zoom:100%;" alt="dingxing5.png" />
-
-**$F_5$（混合函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing6.png" style="zoom:100%;" alt="dingxing6.png" />
-
-**$F_6$（混合函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing7.png" style="zoom:100%;" alt="dingxing7.png" />
-
-**$F_7$（混合函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing8.png" style="zoom:100%;" alt="dingxing8.png" />
-
-**$F_8$（组合函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing9.png" style="zoom:100%;" alt="dingxing9.png" />
-
-**$F_9$（组合函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
-
----
-
-<img src="figure/dingxing10.png" style="zoom:100%;" alt="dingxing10.png" />
-
-**$F_{10}$（组合函数）定性分析**：依次展示三维函数形貌、搜索历史分布、平均适应度、第一维轨迹、收敛曲线及探索/开发比例变化。
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F5（混合函数）</b>
+      <br /><br />
+      <img src="figure/dingxing5.png" width="100%" style="zoom:100%;" alt="dingxing5.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F6（混合函数）</b>
+      <br /><br />
+      <img src="figure/dingxing6.png" width="100%" style="zoom:100%;" alt="dingxing6.png" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F7（混合函数）</b>
+      <br /><br />
+      <img src="figure/dingxing7.png" width="100%" style="zoom:100%;" alt="dingxing7.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F8（组合函数）</b>
+      <br /><br />
+      <img src="figure/dingxing8.png" width="100%" style="zoom:100%;" alt="dingxing8.png" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>F9（组合函数）</b>
+      <br /><br />
+      <img src="figure/dingxing9.png" width="100%" style="zoom:100%;" alt="dingxing9.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>F10（组合函数）</b>
+      <br /><br />
+      <img src="figure/dingxing10.png" width="100%" style="zoom:100%;" alt="dingxing10.png" />
+    </td>
+  </tr>
+</table>
 
 </details>
 
@@ -101,9 +133,9 @@ SAWG 将深度学习优化器 AdamW 的动力学特性嵌入无梯度群体智�
 
 ### 主表展示
 
-<img src="figure/Table_02_p19.png" style="zoom:100%;" alt="Table_02_p19.png" />
-
 **Table 2 — CEC2020（10D / 30D / 50D / 100D）Wilcoxon 秩和检验汇总表（经 Holm 校正）**：按函数类别统计 SAWG 与 9 种基线算法的胜/平/负（`+ / ≈ / -`）数量。
+
+<img src="figure/Table_02_p19.png" style="zoom:100%;" alt="Table_02_p19.png" />
 
 ## 仓库结构
 
