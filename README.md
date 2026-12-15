@@ -22,19 +22,88 @@ SAWG embeds gradient-learning dynamics from the AdamW optimizer into a derivativ
 
 ### Main Figures
 
-- **Graphical abstract** summarizing qualitative search dynamics, convergence and stability analysis, and Friedman rankings on CEC2017 (100-D, mean rank `1.14`, $p = 1.7061 \times 10^{-33}$) and 8 real-world engineering problems (mean rank `1.94`, $p = 1.4785 \times 10^{-5}$):
-
 <img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
 
-- **CEC2020 (100-D) convergence curves** comparing SAWG against 9 baseline algorithms across $F_1$–$F_3$ and $F_5$–$F_{10}$:
+**Graphical abstract**: summarizes SAWG qualitative search dynamics, CEC2020 (100-D) convergence and stability analysis, and Friedman rankings on CEC2017 (100-D, mean rank `1.14`, $p = 1.7061 \times 10^{-33}$) and 8 real-world engineering problems (mean rank `1.94`, $p = 1.4785 \times 10^{-5}$).
+
+---
 
 <img src="figure/cec2020(D100)cc.png" style="zoom:100%;" alt="cec2020(D100)cc.png" />
 
+**CEC2020 (100-D) convergence curves**: compares SAWG against 9 baseline algorithms across $F_1$–$F_3$ and $F_5$–$F_{10}$.
+
+---
+
+<details>
+<summary><b>Qualitative Analysis Across All 10 CEC2020 Functions (F1–F10) — click to expand</b></summary>
+
+<img src="figure/dingxing1.png" style="zoom:100%;" alt="dingxing1.png" />
+
+**Qualitative analysis on $F_1$ (Unimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing2.png" style="zoom:100%;" alt="dingxing2.png" />
+
+**Qualitative analysis on $F_2$ (Multimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing3.png" style="zoom:100%;" alt="dingxing3.png" />
+
+**Qualitative analysis on $F_3$ (Multimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing4.png" style="zoom:100%;" alt="dingxing4.png" />
+
+**Qualitative analysis on $F_4$ (Multimodal)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing5.png" style="zoom:100%;" alt="dingxing5.png" />
+
+**Qualitative analysis on $F_5$ (Hybrid)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing6.png" style="zoom:100%;" alt="dingxing6.png" />
+
+**Qualitative analysis on $F_6$ (Hybrid)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing7.png" style="zoom:100%;" alt="dingxing7.png" />
+
+**Qualitative analysis on $F_7$ (Hybrid)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing8.png" style="zoom:100%;" alt="dingxing8.png" />
+
+**Qualitative analysis on $F_8$ (Composite)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing9.png" style="zoom:100%;" alt="dingxing9.png" />
+
+**Qualitative analysis on $F_9$ (Composite)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+---
+
+<img src="figure/dingxing10.png" style="zoom:100%;" alt="dingxing10.png" />
+
+**Qualitative analysis on $F_{10}$ (Composite)**: 3D landscape, 2D search history, average fitness, 1st-dimension trajectory, convergence curve, and exploration–exploitation ratio.
+
+</details>
+
+---
+
 ### Main Table
 
-- **Table 2 — Wilcoxon rank-sum test (Holm-corrected) summary on CEC2020** across 10-D, 30-D, 50-D, and 100-D:
-
 <img src="figure/Table_02_p19.png" style="zoom:100%;" alt="Table_02_p19.png" />
+
+**Table 2 — Wilcoxon rank-sum test (Holm-corrected) summary on CEC2020**: pairwise win/tie/loss (`+ / ≈ / -`) results across 10-D, 30-D, 50-D, and 100-D.
 
 ## Repository Layout
 
